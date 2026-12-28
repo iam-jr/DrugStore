@@ -166,6 +166,7 @@ button { cursor: pointer; }
 .product-info p { min-height: 38px; margin: 0 0 16px; color: var(--text); font-size: 12px; line-height: 1.55; }
 .product-btn { width: 100%; height: 42px; border: 1px solid var(--line); border-radius: 6px; background: white; color: var(--ink); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 12px; font-weight: 700; }
 .product-btn b { color: var(--green); }
+.catalog-note { margin: 22px 0 0; color: var(--text); font-size: 12px; line-height: 1.6; }
 
 .about { background: white; }
 .about-grid { display: grid; grid-template-columns: 48% 52%; align-items: center; }
@@ -195,19 +196,20 @@ button { cursor: pointer; }
 .features small { color: #87938f; font-size: 10px; margin-top: 4px; }
 
 .distribution { background: var(--green); color: white; }
-.distribution-inner { min-height: 180px; display: flex; align-items: center; justify-content: space-between; }
+.distribution-inner { min-height: 245px; display: flex; align-items: center; justify-content: space-between; gap: 36px; }
 .kicker.light { color: #add8ca; }
 .distribution h2 { font-size: 34px; margin-bottom: 8px; }
 .distribution p { color: #d2e9e2; margin: 0; font-size: 14px; }
+.distribution-steps { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 22px 0 0; padding: 0; list-style: none; }
+.distribution-steps li { color: #e4f0ec; font-size: 12px; }
+.distribution-steps strong { color: #f0c77e; margin-right: 5px; }
 .btn-white { background: white; color: var(--green); min-width: 210px; }
 
 .contact { background: #f7f9f6; }
-.contact-grid { display: grid; grid-template-columns: 42% 58%; align-items: center; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; }
 .contact-copy p { color: var(--text); }
-.contact-form { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
-.contact-form label { display: flex; flex-direction: column; gap: 7px; color: #66736f; font-size: 11px; font-weight: 700; }
-.contact-form input { height: 48px; border: 1px solid var(--line); border-radius: 7px; background: white; padding: 0 14px; outline: none; }
-.contact-form input:focus { border-color: var(--green); }
+.contact-cta { min-width: 270px; min-height: 62px; padding-inline: 28px; justify-self: end; font-size: 15px; }
+.legal-note { margin: 28px 0 0; max-width: 900px; color: var(--text); font-size: 11px; line-height: 1.6; }
 
 .footer { background: #073f38; color: #d5e6e1; padding-top: 58px; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.3fr; gap: 40px; padding-bottom: 45px; }
@@ -225,96 +227,7 @@ button { cursor: pointer; }
 .search-box input { flex: 1; border: 0; outline: 0; background: transparent; color: white; font-size: 26px; }
 .search-box input::placeholder { color: #a9c9c0; }
 .search-box span { color: white; }
-.product-card { cursor: pointer; }
-.product-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  opacity: 0;
-  visibility: hidden;
-  transition: .25s;
-}
-.product-modal.open { opacity: 1; visibility: visible; }
-.modal-backdrop { position: absolute; inset: 0; background: rgba(33,62,53,.82); }
-.modal-panel {
-  position: relative;
-  z-index: 1;
-  width: min(620px, 100%);
-  max-height: calc(100vh - 48px);
-  overflow-y: auto;
-  background: #f8f1df;
-  border: 3px solid var(--ink);
-  box-shadow: 12px 12px 0 #dda85c;
-  padding: 32px;
-}
-.modal-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 38px;
-  height: 38px;
-  border: 2px solid var(--ink);
-  background: #dda85c;
-  color: var(--ink);
-  font-size: 24px;
-  line-height: 1;
-  box-shadow: 3px 3px 0 var(--ink);
-}
-.modal-panel h2 {
-  margin: 0 0 6px;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 34px;
-}
-.modal-description { color: var(--text); margin: 0 0 20px; font-size: 13px; }
-.pharmacy-list { display: grid; gap: 10px; }
-.pharmacy-item {
-  display: grid;
-  grid-template-columns: 44px 1fr auto;
-  align-items: center;
-  gap: 12px;
-  min-height: 76px;
-  border: 2px solid var(--ink);
-  background: #fffaf0;
-  padding: 10px 12px;
-  color: inherit;
-  text-decoration: none;
-  transition: transform .15s, box-shadow .15s, background .15s;
-}
-.pharmacy-item:hover, .pharmacy-item:focus-visible { background: white; transform: translateY(-2px); box-shadow: 4px 4px 0 #dda85c; }
-.pharmacy-item:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
-.pharmacy-icon {
-  width: 44px;
-  height: 44px;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-  background: #b65f3d;
-  color: white;
-  display: grid;
-  place-items: center;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 20px;
-  font-weight: 800;
-}
-.pharmacy-item strong { display: block; font-size: 14px; }
-.pharmacy-item small { display: block; color: var(--text); margin-top: 4px; line-height: 1.35; }
-.pharmacy-status {
-  border: 1px solid var(--ink);
-  background: #b9c59a;
-  padding: 7px 9px;
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-body.modal-open { overflow: hidden; }
-@media (max-width: 480px) {
-  .modal-panel { padding: 26px 18px 20px; box-shadow: 7px 7px 0 #dda85c; }
-  .pharmacy-item { grid-template-columns: 40px 1fr; }
-  .pharmacy-status { grid-column: 2; justify-self: start; }
-}
+.search-status { width: min(700px, calc(100% - 48px)); margin: 18px 0 0; color: #d7e8e2; font-size: 13px; }
 
 /* Retro 70s refresh */
 :root {
@@ -373,7 +286,7 @@ body {
 .float-card > span { border: 1px solid var(--ink); background: #dda85c; color: var(--ink); }
 .leaf { background: #4f7a55; border: 1px solid var(--ink); }
 .kicker { color: #b65f3d; letter-spacing: 2.5px; }
-.category-card, .product-card, .contact-form input, .filter {
+.category-card, .product-card, .filter {
   border: 2px solid var(--ink);
   border-radius: 2px;
   box-shadow: 5px 5px 0 rgba(47,107,84,.12);
@@ -409,7 +322,6 @@ body {
 .distribution { background: #2f6b54; border-block: 3px solid var(--ink); }
 .kicker.light { color: #efd39b; }
 .btn-white { background: #f8f1df; color: var(--ink); }
-.contact-form input { height: 48px; }
 .footer { background: #213e35; border-top: 6px double #dda85c; }
 .footer-brand .brand-mark { box-shadow: none; }
 .search-overlay { background: rgba(33,62,53,.97); }
@@ -459,10 +371,10 @@ body {
   .pharmacist-card { left: 50%; transform: translateX(-50%); }
   .experience-badge { right: calc(50% - 220px); }
   .about-copy { padding: 35px 0 0; }
-  .distribution-inner { min-height: 220px; align-items: flex-start; justify-content: center; flex-direction: column; gap: 20px; }
+  .distribution-inner { min-height: 260px; align-items: flex-start; justify-content: center; flex-direction: column; gap: 20px; padding-block: 34px; }
+  .distribution-steps { flex-direction: column; gap: 8px; }
   .contact-grid { grid-template-columns: 1fr; gap: 25px; }
-  .contact-form { grid-template-columns: 1fr 1fr; }
-  .contact-form button { grid-column: 1 / -1; }
+  .contact-cta { min-width: min(100%, 300px); justify-self: start; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 480px) {
@@ -481,7 +393,6 @@ body {
   .pharmacist { left: 45px; }
   .experience-badge { right: 2px; }
   .features { grid-template-columns: 1fr; }
-  .contact-form { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-bottom { flex-direction: column; justify-content: center; gap: 4px; }
 }
