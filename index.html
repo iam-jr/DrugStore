@@ -109,9 +109,9 @@
             <div class="category-icon mint">
               <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="7" width="20" height="34" rx="5"/><path d="M20 20h8M24 16v8M18 32h12"/></svg>
             </div>
-            <h3>Venta libre</h3>
-            <p>Medicamentos de venta libre, sujetos a disponibilidad y regulación local.</p>
-            <a href="#productos">Explorar <span>→</span></a>
+            <h3>Medicamentos</h3>
+            <p>Opciones de venta libre y con receta, sujetas a disponibilidad y regulación local.</p>
+            <button class="category-trigger" type="button" data-category="medicamentos">Explorar <span>→</span></button>
           </article>
           <article class="category-card">
             <div class="category-icon blue">
@@ -119,7 +119,7 @@
             </div>
             <h3>Insumos de salud</h3>
             <p>Materiales básicos y productos de apoyo para establecimientos de salud.</p>
-            <a href="#productos">Explorar <span>→</span></a>
+            <button class="category-trigger" type="button" data-category="insumos">Explorar <span>→</span></button>
           </article>
           <article class="category-card">
             <div class="category-icon yellow">
@@ -127,7 +127,7 @@
             </div>
             <h3>Bienestar e higiene</h3>
             <p>Productos de cuidado personal, higiene y bienestar cotidiano.</p>
-            <a href="#contacto">Consultar <span>→</span></a>
+            <button class="category-trigger" type="button" data-category="bienestar">Consultar <span>→</span></button>
           </article>
         </div>
       </div>
@@ -153,7 +153,7 @@
             <div class="product-info">
               <h3>Medicamentos</h3>
               <p>Opciones de venta libre. La dispensación está sujeta a requisitos legales.</p>
-              <a class="product-btn" href="#contacto">Consultar disponibilidad <b>→</b></a>
+              <a class="product-btn" href="#contacto" data-category="medicamentos">Consultar disponibilidad <b>→</b></a>
             </div>
           </article>
           <article class="product-card" data-category="insumos">
@@ -161,7 +161,7 @@
             <div class="product-info">
               <h3>Insumos de salud</h3>
               <p>Material de curación y artículos de apoyo; consulta el catálogo disponible en tu zona.</p>
-              <a class="product-btn" href="#contacto">Consultar catálogo <b>→</b></a>
+              <a class="product-btn" href="#contacto" data-category="insumos">Consultar disponibilidad <b>→</b></a>
             </div>
           </article>
           <article class="product-card" data-category="bienestar">
@@ -169,7 +169,7 @@
             <div class="product-info">
               <h3>Bienestar e higiene</h3>
               <p>Productos de cuidado personal, higiene y suplementos de uso general.</p>
-              <a class="product-btn" href="#contacto">Consultar catálogo <b>→</b></a>
+              <a class="product-btn" href="#contacto" data-category="bienestar">Consultar disponibilidad <b>→</b></a>
             </div>
           </article>
         </div>
@@ -257,6 +257,18 @@
     <div class="search-box"><input type="search" id="searchInput" placeholder="Buscar productos o categorías..." aria-label="Buscar"><span>↵</span></div>
     <p class="search-status" id="searchStatus" aria-live="polite">Escribe una categoría o producto y presiona Enter.</p>
   </div>
+  <dialog class="category-dialog" id="categoryDialog" aria-labelledby="categoryDialogTitle" aria-describedby="categoryDialogDescription">
+    <button class="category-dialog-close" id="categoryDialogClose" type="button" aria-label="Cerrar ventana">×</button>
+    <span class="kicker">LÍNEA DE SUMINISTRO</span>
+    <h2 id="categoryDialogTitle"></h2>
+    <p id="categoryDialogDescription"></p>
+    <div class="category-pharmacies">
+      <h3>Catálogo</h3>
+      <div class="pharmacy-list" id="categoryPharmacyList"></div>
+      <p class="pharmacy-note">La disponibilidad depende de cada farmacia y ubicación. Confírmala directamente con el establecimiento.</p>
+    </div>
+    <a class="btn btn-primary" id="categoryDialogContact" href="#contacto">Solicitar información <span>→</span></a>
+  </dialog>
   <script src="script.js"></script>
 </body>
 </html>
