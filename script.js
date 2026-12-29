@@ -22,6 +22,63 @@ const searchInput = document.getElementById("searchInput");
 const searchStatus = document.getElementById("searchStatus");
 const productCards = [...document.querySelectorAll(".product-card")];
 const productsSection = document.getElementById("productos");
+const categoryDialog = document.getElementById("categoryDialog");
+const categoryDialogTitle = document.getElementById("categoryDialogTitle");
+const categoryDialogDescription = document.getElementById("categoryDialogDescription");
+const categoryDialogClose = document.getElementById("categoryDialogClose");
+const categoryDialogContact = document.getElementById("categoryDialogContact");
+const categoryPharmacyList = document.getElementById("categoryPharmacyList");
+const pharmacies = [
+  { name: "Walgreens", url: "https://www.walgreens.com/" },
+  { name: "CVS Pharmacy", url: "https://www.cvs.com/" },
+  { name: "Amazon Pharmacy", url: "https://pharmacy.amazon.com/" },
+  { name: "Walmart Pharmacy", url: "https://www.walmart.com/cp/pharmacy/5431" },
+  { name: "Costco Pharmacy", url: "https://www.costco.com/pharmacy.html" },
+  { name: "Publix Pharmacy", url: "https://www.publix.com/pharmacy" },
+  { name: "Kroger Pharmacy", url: "https://www.kroger.com/health/pharmacy" },
+  { name: "Guardian Pharmacy", url: "https://www.guardian-ida-remedysrx.ca/" }
+];
+const categoryDetails = {
+  medicamentos: {
+    title: "Medicamentos",
+    description: "Opciones de venta libre. La disponibilidad y dispensación dependen de los requisitos legales aplicables."
+  },
+  insumos: {
+    title: "Insumos de salud",
+    description: "Material de curación y artículos de apoyo para establecimientos de salud. El catálogo y la disponibilidad varían según tu zona."
+  },
+  bienestar: {
+    title: "Bienestar e higiene",
+    description: "Productos de cuidado personal, higiene y suplementos de uso general. Las opciones disponibles varían según tu zona."
+  }
+};
+
+document.querySelectorAll(".category-trigger, .product-btn[data-category]").forEach((button) => {
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    const category = categoryDetails[button.dataset.category];
+    if (!category) throw new Error(`Categoría desconocida: ${button.dataset.category}`);
+
+    categoryDialogTitle.textContent = category.title;
+    categoryDialogDescription.textContent = category.description;
+    categoryPharmacyList.replaceChildren(...pharmacies.map((pharmacy) => {
+      const link = document.createElement("a");
+      link.className = "pharmacy-link";
+      link.href = pharmacy.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = pharmacy.name;
+      return link;
+    }));
+    categoryDialog.showModal();
+  });
+});
+
+categoryDialogClose.addEventListener("click", () => categoryDialog.close());
+categoryDialogContact.addEventListener("click", () => categoryDialog.close());
+categoryDialog.addEventListener("click", (event) => {
+  if (event.target === categoryDialog) categoryDialog.close();
+});
 
 function openSearch() {
   searchOverlay.classList.add("open");
