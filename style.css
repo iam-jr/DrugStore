@@ -136,7 +136,8 @@ button { cursor: pointer; }
 .category-card h3 { font-family: "Manrope"; font-size: 17px; margin: 0 0 8px; }
 .category-card p { min-height: 44px; color: var(--text); font-size: 13px; line-height: 1.6; margin: 0 0 16px; }
 .category-card a { color: var(--green); font-size: 12px; font-weight: 800; }
-.category-card a span { margin-left: 6px; }
+.category-trigger { border: 0; padding: 0; background: transparent; color: var(--green); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+.category-trigger span { margin-left: 6px; }
 
 .products { background: #f7f9f6; }
 .filters { display: flex; gap: 6px; }
@@ -228,6 +229,17 @@ button { cursor: pointer; }
 .search-box input::placeholder { color: #a9c9c0; }
 .search-box span { color: white; }
 .search-status { width: min(700px, calc(100% - 48px)); margin: 18px 0 0; color: #d7e8e2; font-size: 13px; }
+.category-dialog { position: fixed; width: min(560px, calc(100% - 32px)); max-width: none; max-height: 85vh; overflow-y: auto; padding: 36px; border: 3px solid var(--ink); border-radius: 2px; background: #f8f1df; color: var(--ink); box-shadow: 8px 8px 0 #b65f3d; }
+.category-dialog::backdrop { background: rgba(33,62,53,.72); }
+.category-dialog h2 { margin: 12px 0; font-family: "Fraunces", Georgia, serif; font-size: 30px; }
+.category-dialog p { margin: 0 0 24px; color: var(--text); font-size: 14px; line-height: 1.7; }
+.category-dialog-close { position: absolute; top: 8px; right: 12px; border: 0; background: transparent; color: var(--ink); font-size: 30px; cursor: pointer; }
+.category-dialog .btn { display: inline-flex; min-height: 46px; }
+.category-pharmacies h3 { margin: 0 0 12px; font-size: 14px; }
+.pharmacy-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.pharmacy-link { padding: 11px 12px; border: 2px solid var(--ink); background: #fffaf0; color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: none; }
+.pharmacy-link:hover, .pharmacy-link:focus-visible { background: #e4c66e; }
+.category-dialog .pharmacy-note { margin: 0 0 20px; font-size: 11px; }
 
 /* Retro 70s refresh */
 :root {
@@ -302,6 +314,7 @@ body {
 .category-icon.peach { background: #e3ad73; }
 .category-icon.blue { background: #9fbeb2; }
 .category-icon.yellow { background: #e4c66e; }
+.category-trigger { color: #2f6b54; text-transform: uppercase; letter-spacing: .5px; }
 .products, .contact { background: #efe7cf; }
 .art-mint { background: #bccaa4; }
 .art-peach { background: #dfc497; }
